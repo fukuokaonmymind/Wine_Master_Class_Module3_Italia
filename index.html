@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Italian Wine Complete | Tsuyoshi Satomi</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Allura&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* * Design System: "La Dolce Vita" (Flag Complete) */
+        :root {
+            --bg-canvas: #F9F9F7;
+            --text-primary: #2C3E50;
+            --text-secondary: #5D6D7E;
+            
+            --azure-blue: #006494;
+            --tuscany-yellow: #E1AD01;
+            --pompeii-red: #C0392B;
+            --olive-green: #27AE60;
+            --flag-green: #009246;
+            --flag-white: #F1F2F1;
+            --flag-red: #CE2B37;
+            --ferrari-red: #D40000;
+            
+            --card-bg: #FFFFFF;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --border-radius: 12px;
+
+            --font-display: 'Cinzel', serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-body: 'Zen Kaku Gothic New', sans-serif;
+            --font-script: 'Allura', cursive;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text-primary); }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .text-center { text-align: center; }
+        
+        /* Buttons */
+        .btn-back {
+            display: inline-block; margin-top: 2rem; padding: 0.8rem 2rem;
+            border: 1px solid var(--azure-blue); color: var(--azure-blue);
+            border-radius: 50px; text-decoration: none; cursor: pointer;
+            transition: all 0.3s; font-family: var(--font-display);
+        }
+        .btn-back:hover { background: var(--azure-blue); color: white; }
+
+        /* --- Hero Section --- */
+        #hero {
+            position: relative; height: 90vh; min-height: 600px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            background: url('https://images.unsplash.com/photo-1520175480921-4edfa2983e0f?q=80&w=2067&auto=format&fit=crop'); 
+            background-size: cover; background-position: center;
+        }
+        
+        .hero-overlay {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            padding: 4rem; 
+            border-radius: 4px; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            max-width: 800px; width: 90%; 
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        /* The Tricolore Bars */
+        .tricolore-bar-top {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(to right, var(--flag-green) 33.3%, var(--flag-white) 33.3%, var(--flag-white) 66.6%, var(--flag-red) 66.6%);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .tricolore-bar-bottom {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(to right, var(--flag-green) 33.3%, var(--flag-white) 33.3%, var(--flag-white) 66.6%, var(--flag-red) 66.6%);
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Inner Frame */
+        .hero-overlay::before {
+            content: ''; position: absolute; top: 16px; left: 10px; right: 10px; bottom: 16px;
+            border: 1px solid var(--tuscany-yellow); pointer-events: none; opacity: 0.6;
+        }
+
+        .signature { font-family: var(--font-script); font-size: 3.5rem; color: var(--pompeii-red); line-height: 1.2; margin-top: 1rem; }
+        .brand-sub { 
+            font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.3em; 
+            color: var(--text-primary); margin-bottom: 2rem; 
+            border-bottom: 1px solid #ccc; padding-bottom: 0.5rem; display: inline-block; 
+        }
+        .hero-title { font-size: 2.5rem; letter-spacing: 0.05em; margin-bottom: 1rem; }
+        .hero-tag { font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; color: var(--ferrari-red); font-weight: 600; }
+
+        /* --- Map Section --- */
+        #map-section { padding: 6rem 0; background: white; }
+        .map-grid-container { max-width: 600px; margin: 3rem auto; position: relative; height: 600px; display: flex; flex-direction: column; gap: 10px; }
+        .map-region {
+            width: 100%; display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display); font-weight: bold; color: white;
+            cursor: pointer; transition: all 0.3s; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative; overflow: hidden;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .map-region:hover { transform: scale(1.05); z-index: 10; }
+        .region-north { height: 25%; background: linear-gradient(135deg, #2C3E50, #4CA1AF); }
+        .region-center { height: 25%; width: 80%; margin: 0 auto; background: linear-gradient(135deg, #F2994A, #F2C94C); }
+        .region-south { height: 30%; width: 60%; margin: 0 auto; background: linear-gradient(135deg, #C0392B, #E74C3C); }
+        .region-islands-wrapper { display: flex; height: 15%; justify-content: space-between; padding: 0 10%; }
+        .region-sardegna, .region-sicilia { width: 45%; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer; transition: transform 0.3s; }
+        .region-sardegna { background: linear-gradient(135deg, #2980B9, #6DD5FA); }
+        .region-sicilia { background: linear-gradient(135deg, #FF512F, #DD2476); }
+        .region-sardegna:hover, .region-sicilia:hover { transform: scale(1.05); }
+
+        /* --- Wine Law (Pyramid) --- */
+        .law-section { padding: 4rem 0; background: #fffbf0; }
+        .pyramid-container { max-width: 700px; margin: 2rem auto; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .pyramid-level {
+            width: 100%; text-align: center; padding: 1rem; color: white; font-weight: bold;
+            font-family: var(--font-display); cursor: pointer; transition: transform 0.2s;
+            position: relative;
+        }
+        .pyramid-level:hover { transform: scale(1.02); }
+        .level-docg { width: 40%; background: #C0392B; clip-path: polygon(50% 0%, 100% 100%, 0% 100%); padding-top: 2rem; padding-bottom: 0.5rem; margin-bottom: -5px; z-index: 4; }
+        .level-doc { width: 60%; background: #E67E22; z-index: 3; }
+        .level-igt { width: 80%; background: #F1C40F; color: #333; z-index: 2; }
+        .level-vdt { width: 100%; background: #95A5A6; z-index: 1; }
+        .law-desc-box { margin-top: 2rem; padding: 1.5rem; background: white; border-left: 4px solid var(--tuscany-yellow); }
+        .law-full-name {
+            font-family: var(--font-display);
+            color: var(--pompeii-red);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- Special Methods --- */
+        .method-section { padding: 4rem 0; background: white; }
+        .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .method-card {
+            background: var(--bg-canvas); border: 1px solid #eee; padding: 1.5rem;
+            border-radius: 8px; cursor: pointer; transition: all 0.3s;
+        }
+        .method-card:hover { border-color: var(--olive-green); transform: translateY(-3px); }
+        .method-icon { font-size: 2rem; color: var(--olive-green); margin-bottom: 0.5rem; }
+
+        /* --- Regions & Content --- */
+        .section-block { padding: 6rem 0; border-bottom: 1px dashed #ddd; }
+        .section-title-wrap { text-align: center; margin-bottom: 3rem; }
+        .section-number { font-family: var(--font-script); color: var(--tuscany-yellow); font-size: 3rem; display: block; line-height: 1; }
+        
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .card {
+            background: var(--card-bg); border-radius: var(--border-radius); padding: 2rem;
+            box-shadow: var(--card-shadow); border: 1px solid #f0f0f0; transition: all 0.3s;
+            cursor: pointer; position: relative; overflow: hidden;
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--tuscany-yellow); }
+        .card h3 { display: flex; justify-content: space-between; align-items: center; font-size: 1.4rem; margin-bottom: 1rem; }
+        .capital { font-size: 0.9rem; font-weight: normal; color: #999; font-family: var(--font-body); }
+        
+        .grape-badge {
+            display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem;
+            margin-right: 5px; margin-top: 5px; font-weight: 500; transition: background 0.2s;
+        }
+        .gb-red { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+        .gb-red:hover { background: #ffcdd2; }
+        .gb-white { background: #f1f8e9; color: #33691e; border: 1px solid #dcedc8; }
+        .gb-white:hover { background: #dcedc8; }
+
+        /* --- Archives (Scrollable) --- */
+        .archive-section { padding: 6rem 0; background: #fff; }
+        .scroll-box {
+            max-height: 500px; overflow-y: auto; background: #fcfcfc;
+            border: 1px solid #eee; border-radius: 8px; padding: 1rem;
+            scrollbar-width: thin; scrollbar-color: var(--tuscany-yellow) #eee;
+        }
+        .scroll-box::-webkit-scrollbar { width: 8px; }
+        .scroll-box::-webkit-scrollbar-thumb { background-color: var(--tuscany-yellow); border-radius: 4px; }
+        
+        .archive-group { margin-bottom: 2rem; }
+        .archive-header {
+            position: sticky; top: 0; background: #fcfcfc; z-index: 5;
+            font-family: var(--font-display); color: var(--pompeii-red);
+            font-size: 1.2rem; border-bottom: 2px solid #eee; padding: 0.5rem 0; margin-bottom: 0.5rem;
+        }
+        .archive-item {
+            padding: 0.8rem; border-bottom: 1px solid #f0f0f0; cursor: pointer;
+            transition: background 0.2s; display: flex; align-items: center; justify-content: space-between;
+        }
+        .archive-item:hover { background: rgba(225, 173, 1, 0.1); color: var(--pompeii-red); }
+        .archive-desc { font-size: 0.85rem; color: #666; display: block; margin-top: 0.2rem; }
+
+        /* --- Quiz --- */
+        .quiz-section { background: linear-gradient(to right, #2C3E50, #000000); color: white; padding: 6rem 0; text-align: center; }
+        .quiz-section h2 { color: white; } /* Force White Title */
+        .quiz-container { max-width: 700px; margin: 0 auto; background: rgba(255,255,255,0.1); padding: 3rem; border-radius: 12px; backdrop-filter: blur(10px); }
+        .btn-quiz-start { background: var(--tuscany-yellow); color: white; border: none; padding: 1rem 3rem; font-size: 1.2rem; border-radius: 50px; cursor: pointer; transition: transform 0.2s; }
+        .btn-quiz-start:hover { transform: scale(1.05); }
+        .quiz-option { display: block; width: 100%; padding: 1rem; margin-bottom: 1rem; background: rgba(255,255,255,0.9); color: #333; border: none; border-radius: 4px; cursor: pointer; text-align: left; }
+        .quiz-option:hover { background: white; }
+        .quiz-feedback { margin-top: 1rem; padding: 1rem; display: none; border-radius: 4px; }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.9); backdrop-filter: blur(5px);
+            z-index: 3000; display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-content {
+            background: white; width: 90%; max-width: 650px; padding: 3rem;
+            border-radius: 16px; box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            position: relative; text-align: left; border: 1px solid #eee;
+            max-height: 85vh; overflow-y: auto;
+        }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 2rem; cursor: pointer; color: #ccc; }
+        
+        .modal-title { font-size: 2rem; color: var(--text-primary); margin-bottom: 0.5rem; }
+        .modal-subtitle { font-family: var(--font-serif); font-style: italic; color: #888; margin-bottom: 1.5rem; }
+        
+        .modal-section-title { font-family: var(--font-display); font-size: 0.9rem; color: var(--tuscany-yellow); text-transform: uppercase; margin-top: 1.5rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        .context-box { background: #f8f9fa; padding: 1rem; border-left: 3px solid var(--azure-blue); font-size: 0.95rem; color: #444; }
+        .episode-box { background: #fffbf0; padding: 1rem; border-left: 3px solid var(--pompeii-red); font-size: 0.95rem; color: #555; font-style: italic; margin-top: 1rem; }
+        .usage-box { background: #e8f5e9; padding: 1rem; border-left: 3px solid var(--olive-green); font-size: 0.95rem; color: #2e7d32; margin-top: 1rem; }
+
+        .audio-row { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn-audio { flex: 1; padding: 0.8rem; border: 1px solid #ddd; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 8px; }
+        .btn-audio:hover { background: #f0f0f0; }
+
+        /* Quiz Feedback specific styles */
+        #q-result-title { font-family: var(--font-display); }
+        #q-result-icon { color: var(--tuscany-yellow); }
+
+        /* Animation */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-up { animation: fadeIn 0.8s ease forwards; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero-overlay { padding: 3rem 1.5rem; width: 92%; }
+            .signature { font-size: 2.8rem; }
+            .hero-title { font-size: 1.8rem; }
+            .hero-tag { font-size: 1.1rem; }
+            .brand-sub { margin-bottom: 1rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="hero-overlay animate-up">
+            <!-- Top Flag -->
+            <div class="tricolore-bar-top"></div>
+            
+            <div class="signature">Tsuyoshi Satomi</div>
+            <div class="brand-sub">WINE MASTERCLASS</div>
+            <h1 class="hero-title">Il Grand Tour d'Italia</h1>
+            <p class="hero-tag">Module 3: Caos e passione in Italia</p>
+            <p style="margin-top: 2rem; color: #666;">
+                20の州、2000の物語。<br>
+                地理、歴史、そして法の秩序が生み出す「情熱の迷宮」へ。
+            </p>
+            
+            <!-- Bottom Flag -->
+            <div class="tricolore-bar-bottom"></div>
+        </div>
+        <div style="position: absolute; bottom: 30px; animation: fadeIn 2s infinite alternate;">
+            <i class="fas fa-chevron-down" style="color: white; font-size: 2rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3);"></i>
+        </div>
+    </section>
+
+    <!-- Map Nav -->
+    <section id="map-section">
+        <div class="container text-center">
+            <h2 style="color: var(--azure-blue);">La Mappa del Vino</h2>
+            <p>地図をタップして各エリアへ。</p>
+            <div class="map-grid-container animate-up">
+                <div class="map-region region-north" onclick="scrollToId('region-north')">Il Nord <span style="font-size:0.7rem; opacity:0.8; margin-left:10px;">Alps & Fog</span></div>
+                <div class="map-region region-center" onclick="scrollToId('region-center')">Il Centro <span style="font-size:0.7rem; opacity:0.8; margin-left:10px;">Hills & Sun</span></div>
+                <div class="map-region region-south" onclick="scrollToId('region-south')">Il Sud <span style="font-size:0.7rem; opacity:0.8; margin-left:10px;">Volcano & Ancient</span></div>
+                <div class="region-islands-wrapper">
+                    <div class="region-sardegna" onclick="scrollToId('region-islands')">Sardegna</div>
+                    <div class="region-sicilia" onclick="scrollToId('region-islands')">Sicilia</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wine Law Section (With Audio) -->
+    <section class="law-section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom:2rem;">
+                <h2 style="color:var(--pompeii-red);">La Piramide della Qualità</h2>
+                <p>イタリアワイン法（1963年制定、2009年EU法準拠）</p>
+            </div>
+            
+            <div class="pyramid-container">
+                <div class="pyramid-level level-docg" onclick="showLawDesc('docg')">D.O.C.G.</div>
+                <div class="pyramid-level level-doc" onclick="showLawDesc('doc')">D.O.C.</div>
+                <div class="pyramid-level level-igt" onclick="showLawDesc('igt')">I.G.T. (I.G.P.)</div>
+                <div class="pyramid-level level-vdt" onclick="showLawDesc('vdt')">Vino da Tavola</div>
+            </div>
+            
+            <div id="law-desc-area" class="law-desc-box">
+                <h3 id="law-title">D.O.C.G.</h3>
+                <!-- Place to show Full Name -->
+                <div id="law-full-name" class="law-full-name"></div>
+                <p id="law-text">Denominazione di Origine Controllata e Garantita。<br>統制保証原産地呼称。イタリアワインの頂点。D.O.C.のうち特に品質が高く、国内外で評価されているものが昇格します。収量制限などの規定が最も厳しく、瓶詰め時の政府公認シール（ファシェッタ）の貼付が義務付けられ、化学分析とテイスティング検査が必須です。</p>
+                <div class="audio-row" id="law-audio-container" style="margin-top:1.5rem;">
+                    <button class="btn-audio" onclick="speak('it')"><i class="fas fa-volume-up"></i> Italiano</button>
+                    <button class="btn-audio" onclick="speak('ja')"><i class="fas fa-language"></i> 解説 (JP)</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regions Content -->
+    <div id="content-container"></div>
+
+    <!-- Special Methods -->
+    <section class="method-section">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2 style="color:var(--olive-green);">Metodo & Specialità</h2>
+                <p>イタリア独自の伝統的製法と特殊なワイン</p>
+            </div>
+            <div class="method-grid" id="method-container"></div>
+        </div>
+    </section>
+
+    <!-- ARCHIVES (DOCG & DOC) -->
+    <section class="archive-section" id="archive-anchor">
+        <div class="container">
+            <!-- DOCG -->
+            <div style="margin-bottom: 4rem;">
+                <div class="section-title-wrap">
+                    <h2 style="color: var(--pompeii-red);">D.O.C.G. Archives</h2>
+                    <p>イタリア全土70以上の最高格付けリスト</p>
+                </div>
+                <div class="scroll-box" id="docg-scroll-container"></div>
+            </div>
+
+            <!-- DOC -->
+            <div>
+                <div class="section-title-wrap">
+                    <h2 style="color: var(--azure-blue);">Major D.O.C. Archives</h2>
+                    <p>D.O.C.G.に匹敵する重要産地リスト</p>
+                </div>
+                <div class="scroll-box" id="doc-scroll-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="quiz-section">
+        <div class="container quiz-container">
+            <h2 style="margin-bottom: 1rem;">L'Esame Finale</h2>
+            <p style="font-size: 0.95rem; color: #eee; margin-bottom: 2rem; font-style: italic; line-height: 1.8;">
+                100問のプールから25問。合格ラインは80%。<br>
+                この中には、本編で語られなかった「未知の事実」も含まれています。<br>
+                不正解を恐れてはいけません。それは新たな発見への招待状であり、<br>
+                あなたの好奇心を刺激する学びのプロセスなのですから。<br>
+                さあ、あなたの知性と直感を、私に見せてください。
+            </p>
+            <div id="quiz-intro"><button class="btn-quiz-start" onclick="startQuiz()">Start Quiz</button></div>
+            <div id="quiz-box" style="display: none; text-align: left;"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 4rem; background: #fff; border-top: 1px solid #eee;">
+        <div class="signature" style="font-size: 2rem; color: #ccc;">Tsuyoshi Satomi</div>
+        <p style="margin-top: 1rem; color: #aaa; font-size: 0.8rem;">&copy; 2025 Mon Ami.</p>
+    </footer>
+
+    <!-- Universal Modal -->
+    <div class="modal-overlay" id="info-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 class="modal-title" id="m-title">Title</h3>
+            <p class="modal-subtitle" id="m-sub">Subtitle</p>
+            
+            <div id="m-body" style="line-height: 1.8; color: #333;">Description...</div>
+            
+            <div id="m-usage-area" style="display:none;">
+                <div class="modal-section-title"><i class="fas fa-wine-glass-alt"></i> 主な使用ワイン (Famous Wines)</div>
+                <div class="usage-box" id="m-usage"></div>
+            </div>
+
+            <div id="m-context-area" style="display:none;">
+                <div class="modal-section-title"><i class="fas fa-mountain"></i> Terroir & Storia (Context)</div>
+                <div class="context-box" id="m-context"></div>
+            </div>
+
+            <div id="m-episode-area" style="display:none;">
+                <div class="modal-section-title"><i class="fas fa-lightbulb"></i> Satomi's Note</div>
+                <div class="episode-box" id="m-episode"></div>
+            </div>
+            
+            <div class="audio-row">
+                <button class="btn-audio" onclick="speak('it')"><i class="fas fa-volume-up"></i> Italiano</button>
+                <button class="btn-audio" onclick="speak('ja')"><i class="fas fa-language"></i> 解説 (JP)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Feedback Modal -->
+    <div class="modal-overlay" id="quiz-feedback-modal">
+        <div class="modal-content" style="text-align: center;">
+            <h3 class="modal-title" id="q-result-title">Result</h3>
+            <div id="q-result-icon" style="font-size: 3rem; margin: 1rem 0;"></div>
+            <p id="q-result-exp" style="line-height: 1.8; margin-bottom: 2rem; color: #444; text-align: left;"></p>
+            <button class="btn-quiz-start" onclick="closeQuizModal()">Next Question</button>
+        </div>
+    </div>
+
+    <script>
+        /* ---------------------------------------------------------
+           DATA REPOSITORY
+           --------------------------------------------------------- */
+        
+        // Law Data with Audio Texts
+        const lawData = {
+            "docg": { 
+                title: "D.O.C.G.", 
+                full: "Denominazione di Origine Controllata e Garantita",
+                desc: "統制保証原産地呼称。イタリアワインの頂点。D.O.C.のうち特に品質が高く、国内外で評価されているものが昇格します。収量制限などの規定が最も厳しく、瓶詰め時の政府公認シール（ファシェッタ）の貼付が義務付けられ、化学分析とテイスティング検査が必須です。",
+                read: "統制保証原産地呼称。ディーオーシージー。"
+            },
+            "doc": { 
+                title: "D.O.C.", 
+                full: "Denominazione di Origine Controllata",
+                desc: "統制原産地呼称。特定の地域、特定の品種、規定された製法で造られたワイン。フランスのAOCに相当します。",
+                read: "統制原産地呼称。ディーオーシー。"
+            },
+            "igt": { 
+                title: "I.G.T.", 
+                full: "Indicazione Geografica Tipica",
+                desc: "地域特性表示ワイン。生産地は限定されますが、品種や製法の自由度が高く、スーパータスカンの多くがここに属していました（現在はDOC化されたものも多い）。",
+                read: "地域特性表示ワイン。アイジーティー。"
+            },
+            "vdt": { 
+                title: "Vino da Tavola", 
+                full: "Vino da Tavola",
+                desc: "日常用テーブルワイン。ラベルにヴィンテージや品種名の表示が制限される、最もベーシックなカテゴリー。",
+                read: "テーブルワイン。ヴィノ・ダ・ターヴォラ。"
+            }
+        };
+
+        // 1. GLOSSARY (Enhanced with Usage)
+        const glossary = {
+            "Nebbiolo": { desc: "ピエモンテの高貴な黒葡萄。強烈な酸とタンニン、バラの香り。", wines: "Barolo, Barbaresco, Roero, Gattinara, Ghemme" },
+            "Barbera": { desc: "ピエモンテで最も広く栽培される。酸が非常に豊かで果実味がある。", wines: "Barbera d'Alba, Barbera d'Asti, Nizza" },
+            "Dolcetto": { desc: "「少し甘い」の意だがワインは辛口。早熟で渋みが穏やか。", wines: "Dogliani, Dolcetto d'Alba" },
+            "Arneis": { desc: "ロエロ地区の白。「気難しい」の意。白い花や梨の香り。", wines: "Roero Arneis" },
+            "Cortese": { desc: "ガヴィの品種。フレッシュでミネラル豊か。", wines: "Gavi di Gavi" },
+            "Moscato": { desc: "芳香豊かなマスカット種。甘口ワインになる。", wines: "Moscato d'Asti, Asti Spumante" },
+            "Petit Rouge": { desc: "ヴァッレ・ダ・オスタの土着黒葡萄。野性味とスパイス。", wines: "Torrette, Enfer d'Arvier" },
+            "Picotendro": { desc: "ヴァッレ・ダ・オスタでのネッビオーロの呼び名。", wines: "Donnas" },
+            "Pigato": { desc: "リグーリアの白。ヴェルメンティーノの変異種。斑点がある。", wines: "Riviera Ligure di Ponente Pigato" },
+            "Rossese": { desc: "リグーリアの黒葡萄。フレッシュでハーブの香り。", wines: "Rossese di Dolceacqua" },
+            
+            "Corvina": { desc: "ヴェネトの主要黒葡萄。サワーチェリーの香り。", wines: "Amarone, Valpolicella, Bardolino" },
+            "Rondinella": { desc: "コルヴィーナの補助品種。色調とボディを与える。", wines: "Amarone, Valpolicella" },
+            "Molinara": { desc: "ヴェネトの補助品種。酸味を与えるが栽培は減少傾向。", wines: "Valpolicella" },
+            "Glera": { desc: "プロセッコの主要品種。白い花や青リンゴの香り。", wines: "Prosecco DOC, Conegliano Valdobbiadene" },
+            "Garganega": { desc: "ソアーヴェの主要品種。杏仁の香り。", wines: "Soave, Gambellara" },
+            "Trebbiano di Soave": { desc: "ソアーヴェの補助品種。ヴェルディッキオと同一とされる。", wines: "Soave" },
+
+            "Pinot Grigio": { desc: "世界中で人気の白葡萄。フレッシュで果実味豊か。", wines: "Alto Adige, Friuli, Collio" },
+            "Gewürztraminer": { desc: "アルト・アディジェの白。ライチやバラの強烈な香り。", wines: "Alto Adige" },
+            "Lagrein": { desc: "土着の黒葡萄。濃い色調と野性的なベリーの風味。", wines: "Alto Adige Lagrein" },
+            "Schiava": { desc: "軽やかでフルーティーな赤ワインを生む土着品種。", wines: "Santa Maddalena" },
+            "Pinot Bianco": { desc: "ピノ・ブラン。フレッシュで繊細な白ワイン。", wines: "Alto Adige, Franciacorta" },
+            "Sauvignon Blanc": { desc: "国際品種。フリウリではハーブと果実味のバランスが良い。", wines: "Collio, Colli Orientali" },
+            
+            "Chardonnay": { desc: "世界中で愛される白葡萄。フランチャコルタの骨格を作る。", wines: "Franciacorta, Trentodoc, Alta Langa" },
+            "Pinot Nero": { desc: "ピノ・ノワール。フランチャコルタにコクとボディを与える。", wines: "Franciacorta, Oltrepò Pavese, Alto Adige" },
+            "Chiavennasca": { desc: "ヴァルテッリーナでのネッビオーロの呼び名。", wines: "Sforzato di Valtellina, Valtellina Superiore" },
+            "Bonarda": { desc: "ロンバルディアやエミリアで栽培。果実味豊か。", wines: "Oltrepò Pavese" },
+            "Croatina": { desc: "ボナルダと呼ばれることが多い。タンニンと色調を与える。", wines: "Oltrepò Pavese" },
+            
+            "Friulano": { desc: "フリウリを代表する白。アーモンドの苦味と滑らかな質感。", wines: "Collio, Colli Orientali del Friuli" },
+            "Ribolla Gialla": { desc: "フリウリの土着品種。酸が高く、オレンジワインにも適する。", wines: "Collio, Oslavia (Orange Wine)" },
+            "Merlot": { desc: "フリウリやトスカーナで偉大なワインを生む国際品種。", wines: "Friuli, Bolgheri (Masseto)" },
+            "Refosco": { desc: "フリウリの黒葡萄。赤い茎を持ち、スパイシーで酸が高い。", wines: "Colli Orientali del Friuli" },
+            
+            "Lambrusco": { desc: "エミリアの微発泡赤。ランブルスコ種には多くの亜種がある。", wines: "Lambrusco di Sorbara, Grasparossa" },
+            "Albana": { desc: "ロマーニャの白。イタリア初の白DOCG。甘口もある。", wines: "Romagna Albana" },
+            "Pignoletto": { desc: "エミリア・ロマーニャの白。フレッシュで微発泡も多い。", wines: "Colli Bolognesi Pignoletto" },
+            
+            "Sangiovese": { desc: "トスカーナの主力。スミレやチェリーの香り、高い酸。", wines: "Chianti Classico, Brunello di Montalcino, Vino Nobile" },
+            "Cabernet Sauvignon": { desc: "ボルドー由来だがトスカーナで偉大なスーパータスカンを生む。", wines: "Bolgheri (Sassicaia), Super Tuscans" },
+            "Canaiolo": { desc: "キャンティの伝統的なブレンド用品種。", wines: "Chianti Classico, Vino Nobile" },
+            "Vernaccia": { desc: "サン・ジミニャーノの白。柑橘とアーモンドの苦味。", wines: "Vernaccia di San Gimignano" },
+            "Vermentino": { desc: "海風を感じる塩気と柑橘のアロマを持つ白葡萄。", wines: "Bolgheri Bianco, Vermentino di Gallura (Sardegna)" },
+            "Trebbiano Toscano": { desc: "酸が高い白葡萄。主にヴィン・サントに使われる。", wines: "Vin Santo del Chianti" },
+            "Ciliegiolo": { desc: "「サクランボ」の意。果実味豊かな赤。", wines: "Maremma Toscana" },
+            "Syrah": { desc: "国際品種。コルトーナやシチリアで良質なワインに。", wines: "Cortona Syrah, Sicilia" },
+            "Viognier": { desc: "国際品種。華やかな香り。", wines: "Lazio, Toscana" },
+            
+            "Sagrantino": { desc: "ウンブリア州。世界最強クラスのタンニン。", wines: "Sagrantino di Montefalco" },
+            "Grechetto": { desc: "ウンブリアの白。厚い皮を持ち、しっかりとした構造。", wines: "Orvieto" },
+            "Trebbiano Spoletino": { desc: "スポレート周辺のトレッビアーノ。近年評価急上昇。", wines: "Spoleto" },
+            
+            "Montepulciano": { desc: "アブルッツォ州の主力。濃い色と柔らかなタンニン。", wines: "Montepulciano d'Abruzzo, Conero (Marche)" },
+            "Verdicchio": { desc: "マルケ州の偉大な白。長期熟成能力を持つ。", wines: "Castelli di Jesi, Matelica" },
+            "Pecorino": { desc: "近年復活した白品種。ハーブの香りと高い酸。", wines: "Offida Pecorino" },
+            "Passerina": { desc: "「雀」の意。フレッシュでフローラルな白。", wines: "Offida Passerina" },
+            "Lacrima": { desc: "「涙」の意。バラやスミレの強烈なアロマを持つ黒葡萄。", wines: "Lacrima di Morro d'Alba" },
+            "Tintilia": { desc: "モリーゼ州の土着品種。スパイシーでエレガント。", wines: "Tintilia del Molise" },
+            "Cococciola": { desc: "アブルッツォの白。酸が高くフレッシュ。", wines: "Abruzzo DOC" },
+            
+            "Malvasia": { desc: "芳香豊かな白葡萄。フラスカーティやヴィンサントに。", wines: "Frascati, Cannellino" },
+            "Cesanese": { desc: "ラツィオの土着黒葡萄。スパイシーで果実味豊か。", wines: "Cesanese del Piglio" },
+            
+            "Aglianico": { desc: "南のバローロ「タウラージ」を生む。晩熟でパワフル。", wines: "Taurasi, Aglianico del Vulture" },
+            "Fiano": { desc: "カンパニアの白。蜂蜜やナッツの熟成香が出る。", wines: "Fiano di Avellino" },
+            "Greco": { desc: "カンパニアの白。硫黄のようなミネラル感。", wines: "Greco di Tufo" },
+            "Falanghina": { desc: "フレッシュでアロマティックな古代品種。", wines: "Falanghina del Sannio" },
+            "Piedirosso": { desc: "「赤い足」の意。軽やかで火山性土壌を好む。", wines: "Campi Flegrei, Lacryma Christi" },
+            "Coda di Volpe": { desc: "「狐の尻尾」の意。カンパニアの白。", wines: "Irpinia, Vesuvio" },
+            
+            "Primitivo": { desc: "プーリア州。ジンファンデルと同一。濃厚な果実味。", wines: "Primitivo di Manduria" },
+            "Negroamaro": { desc: "プーリアの「黒くて苦い」品種。スパイシー。", wines: "Salice Salentino" },
+            "Nero di Troia": { desc: "プーリア北部の品種。スミレの香りとエレガントなタンニン。", wines: "Castel del Monte" },
+            "Malvasia Nera": { desc: "黒葡萄のマルヴァジア。芳香豊か。", wines: "Salice Salentino (Blend)" },
+            "Bombino Nero": { desc: "プーリアの黒葡萄。ロゼワインに適する。", wines: "Castel del Monte Bombino Nero" },
+            "Verdeca": { desc: "プーリアの白。フレッシュでハーブの香り。", wines: "Locorotondo" },
+            
+            "Gaglioppo": { desc: "カラブリアの古代品種。淡い色調と強いタンニン。", wines: "Cirò" },
+            "Magliocco": { desc: "カラブリアの黒葡萄。ベリー系の果実味。", wines: "Terre di Cosenza" },
+            "Mantonico": { desc: "カラブリアの白。酸化熟成させたスタイルも。", wines: "Calabria IGT" },
+            
+            "Nero d'Avola": { desc: "シチリアの宝石。プラムの果実味と滑らかなタンニン。", wines: "Cerasuolo di Vittoria, Sicilia DOC" },
+            "Nerello Mascalese": { desc: "エトナ火山の品種。ピノ・ノワールに似たエレガンス。", wines: "Etna Rosso" },
+            "Carricante": { desc: "エトナの白。鋭い酸とミネラル。", wines: "Etna Bianco" },
+            "Catarratto": { desc: "シチリア西部で広く栽培される白葡萄。", wines: "Alcamo, Marsala" },
+            "Grillo": { desc: "マルサラの主要品種だが、現在は辛口白としても人気。", wines: "Sicilia DOC, Marsala" },
+            "Zibibbo": { desc: "マスカット・オブ・アレキサンドリア。強烈な芳香。", wines: "Passito di Pantelleria" },
+            "Inzolia": { desc: "シチリアの白。ナッツの香り。トスカーナではアンソニカ。", wines: "Sicilia DOC" },
+            
+            "Cannonau": { desc: "サルデーニャのグルナッシュ。長寿の秘訣とも。", wines: "Cannonau di Sardegna" },
+            "Carignano": { desc: "カリニャン。南部の砂地で栽培される。", wines: "Carignano del Sulcis" },
+            "Bovale": { desc: "サルデーニャの黒葡萄。濃厚な果実味。", wines: "Mandrolisai" },
+            "Nuragus": { desc: "サルデーニャの白。酸が穏やかでフルーティー。", wines: "Nuragus di Cagliari" },
+            "Monica": { desc: "サルデーニャの日常的な赤。ソフトな味わい。", wines: "Monica di Sardegna" }
+        };
+
+        // 2. REGIONS (Detailed Context & Description)
+        const regionsData = [
+            {
+                id: "region-north", title: "Il Nord", sub: "Alps & Fog",
+                list: [
+                    { name: "Piemonte", capital: "Torino", desc: "イタリアワインの王バローロの故郷。アルプスの麓、霧(Nebbia)に包まれた神秘的な丘陵。", context: "【地理】三方をアルプス山脈に囲まれ、冷涼な気候と「ランゲ」や「モンフェッラート」といった石灰質主体の丘陵地帯が広がります。秋に発生する濃い霧が、晩熟なネッビオーロをゆっくりと成熟させます。【歴史】サヴォイア家の本拠地であり、19世紀にカヴール伯爵らがフランスの醸造家を招聘し、現代の辛口バローロの基礎を築きました。", grapes: ["Nebbiolo", "Barbera", "Dolcetto", "Arneis", "Cortese", "Moscato"] },
+                    { name: "Valle d'Aosta", capital: "Aosta", desc: "イタリア最小の州。ヨーロッパ最高峰モンブランの麓で造られるアルプスの高地ワイン。", context: "【地理】ドーラ・バルテア川沿いの渓谷に畑が点在し、標高1200mに達する場所もあります。日中は暑く夜は極寒という日較差が、酸と香りを凝縮させます。【歴史】古代ローマ時代からの要衝。フランス語圏であり、ピコテンドロ（ネッビオーロ）などの土着品種に加え、ブルゴーニュ系品種も古くから根付いています。", grapes: ["Petit Rouge", "Picotendro", "Nebbiolo", "Pinot Nero", "Chardonnay", "Moscato"] },
+                    { name: "Lombardia", capital: "Milano", desc: "ファッションと金融の中心地ミラノ。シャンパーニュ製法の最高峰フランチャコルタの産地。", context: "【地理】イゼオ湖の南に広がる氷堆石土壌は水はけが良く、スパークリングに最適。北部のヴァルテッリーナでは、アルプスの急斜面でネッビオーロ（キアヴェンナスカ）が栽培されます。【歴史】1960年代、ベルルッキとジィズィがシャンパーニュ方式を本格導入し、短期間で世界レベルの品質へと駆け上がりました。", grapes: ["Chardonnay", "Pinot Nero", "Chiavennasca", "Barbera", "Croatina", "Bonarda"] },
+                    { name: "Trentino-Alto Adige", capital: "Trento/Bolzano", desc: "ドイツ文化圏（南チロル）。冷涼なアルプスの気候が生む、世界屈指のクリスプな白ワイン。", context: "【地理】ドロミテ渓谷の急斜面や谷底で栽培。北からの冷風をアルプスが防ぎ、南からの暖気を取り込む地形です。【歴史】第一次大戦までオーストリア領だったため、ドイツ語が公用語。協同組合のレベルが極めて高く、単一品種でクリアな味わいの白ワインが主流です。", grapes: ["Gewürztraminer", "Pinot Grigio", "Lagrein", "Schiava", "Pinot Nero", "Chardonnay"] },
+                    { name: "Veneto", capital: "Venezia", desc: "生産量No.1。陰干しのアマローネから、世界を席巻するプロセッコまで多彩な顔を持つ。", context: "【地理】アルプスからアドリア海へ続く平野と、ガルダ湖周辺の丘陵地帯。肥沃な平野では多産なプロセッコ、丘陵では高級ワインが生まれます。【歴史】ヴェネツィア共和国の強大な交易力を背景に、古くからワイン輸出が盛ん。陰干し（アパッシメント）技術はローマ時代からの伝統です。", grapes: ["Corvina", "Rondinella", "Molinara", "Glera", "Garganega", "Trebbiano di Soave"] },
+                    { name: "Friuli-Venezia Giulia", capital: "Trieste", desc: "白ワインの聖地。多文化が交錯し、オレンジワインなど独自のアプローチが光る。", context: "【地理】北はアルプス、南はアドリア海。昼夜の寒暖差が激しく、アロマティックな白ワインを生みます。「ポンカ」と呼ばれる泥灰土壌が特徴。【歴史】スロベニア国境に位置し、ラテン、ゲルマン、スラブの文化が融合。グラヴナー等の生産者がアンフォラ醸造を復興させ、自然派ワインのメッカとなりました。", grapes: ["Friulano", "Ribolla Gialla", "Pinot Grigio", "Merlot", "Refosco", "Sauvignon Blanc"] },
+                    { name: "Liguria", capital: "Genova", desc: "細長い弓状の州。断崖絶壁の「英雄的栽培」が生む、海風と塩気のワイン。", context: "【地理】山が海に迫る険しい地形。機械が入らない段々畑で、全て手作業で行われます。海からの反射光と潮風が葡萄に独特のミネラルを与えます。【歴史】海洋国家ジェノヴァの商人が地中海全域から様々な葡萄品種を持ち込みました。ヴェルメンティーノやピガートなど、白ワインが主体です。", grapes: ["Pigato", "Vermentino", "Rossese", "Dolcetto", "Sangiovese", "Ciliegiolo"] },
+                    { name: "Emilia-Romagna", capital: "Bologna", desc: "美食の州。パルマハムやチーズに寄り添う、ランブルスコの微発泡赤。", context: "【地理】広大なポー川流域の平野部と、アペニン山脈の丘陵部。肥沃な大地は生産性が高いです。【歴史】ボローニャ、パルマ、モデナなど豊かな食文化を持つ都市が点在。脂っこい料理を洗い流すため、酸と炭酸を持つランブルスコが愛されてきました。", grapes: ["Lambrusco", "Albana", "Sangiovese", "Trebbiano", "Pignoletto", "Barbera"] }
+                ]
+            },
+            {
+                id: "region-center", title: "Il Centro", sub: "Hills & Sun",
+                list: [
+                    { name: "Toscana", capital: "Firenze", desc: "ルネサンス発祥の地。サンジョヴェーゼが生むキャンティやブルネッロの優雅さ。", context: "【地理】アペニン山脈の丘陵地帯とティレニア海。ガレストロ（泥灰岩）やアルベレーゼ（石灰岩）など多様な土壌が複雑味を与えます。【歴史】メッツァドリア（分益小作制度）崩壊後、品質重視へ転換。1970年代のスーパータスカンの台頭が、イタリアワイン法全体の品質向上を牽引しました。", grapes: ["Sangiovese", "Cabernet Sauvignon", "Merlot", "Canaiolo", "Vernaccia", "Vermentino", "Syrah"] },
+                    { name: "Umbria", capital: "Perugia", desc: "緑の心臓。海を持たない州。世界最強クラスのタンニンを持つサグランティーノ。", context: "【地理】トラジメーノ湖と緩やかな丘陵。内陸性気候ですが湖の影響で穏やかさもあります。【歴史】エトルリア時代からのワイン造り。宗教都市アッシジやオルヴィエートがあり、かつては甘口のヴィン・サントやオルヴィエート・アッボッカートが主流でしたが、現在は辛口の品質が向上しています。", grapes: ["Sagrantino", "Sangiovese", "Grechetto", "Trebbiano Spoletino", "Merlot", "Canaiolo"] },
+                    { name: "Marche", capital: "Ancona", desc: "アドリア海沿岸。ヴェルディッキオ種による、長期熟成能力を持つ偉大な白ワイン。", context: "【地理】海岸線と並行して走る丘陵地帯。海風と石灰質土壌が、ミネラルと酸のしっかりした白ワインを育みます。【歴史】アンフォラ型のボトルで有名になったヴェルディッキオですが、中身は非常に硬派。赤のコーネロ（モンテプルチアーノ主体）も重要です。", grapes: ["Verdicchio", "Montepulciano", "Sangiovese", "Pecorino", "Passerina", "Lacrima"] },
+                    { name: "Lazio", capital: "Roma", desc: "永遠の都ローマのワイン。火山性土壌が生むミネラル豊かな白ワイン。", context: "【地理】死火山によるカルデラ湖（ネミ湖など）が多く、ミネラル豊富な火山性土壌が広がります。【歴史】古代ローマ時代からの大消費地。「Est! Est!! Est!!!」の伝説や、法王が愛したフラスカーティなど、歴史と逸話に事欠かない産地です。", grapes: ["Malvasia", "Trebbiano", "Cesanese", "Merlot", "Syrah", "Viognier"] },
+                    { name: "Abruzzo", capital: "L'Aquila", desc: "山と海の州。モンテプルチアーノの濃厚な果実味とコストパフォーマンス。", context: "【地理】アペニン山脈最高峰グラン・サッソとアドリア海に挟まれた、寒暖差の激しい丘陵地帯。【歴史】長らく協同組合によるバルクワイン供給地でしたが、ヴァレンティーニやエミディオ・ペペといった偉大な生産者がポテンシャルを証明し、品質が劇的に向上しました。", grapes: ["Montepulciano", "Trebbiano", "Pecorino", "Chardonnay", "Cococciola", "Passerina"] },
+                    { name: "Molise", capital: "Campobasso", desc: "小さな州の隠れた宝石。土着品種ティンティリアの復活。", context: "【地理】山がちで海に面する地形。1963年にアブルッツォ州から分離した、イタリアで2番目に小さな州。【歴史】古代サムニウム人の末裔。かつては他州へのブレンド用ワインが主でしたが、近年は土着品種ティンティリアを使った高品質な赤ワインでアイデンティティを確立しています。", grapes: ["Tintilia", "Montepulciano", "Aglianico", "Trebbiano", "Falanghina", "Sangiovese"] }
+                ]
+            },
+            {
+                id: "region-south", title: "Il Sud", sub: "Volcano & Ancient",
+                list: [
+                    { name: "Campania", capital: "Napoli", desc: "古代ローマの避暑地。火山性土壌と古代品種が織りなす南の銘醸地。", context: "【地理】ヴェスヴィオ火山の噴火による火山灰土壌と、海の影響。タウラージの畑は標高が高く冷涼です。【歴史】かつて「カンパニア・フェリックス（幸運なカンパニア）」と呼ばれ、古代ローマ最上のワイン「ファレルノ」の産地でした。フィロキセラを免れた自根の古木も存在します。", grapes: ["Aglianico", "Fiano", "Greco", "Falanghina", "Piedirosso", "Coda di Volpe"] },
+                    { name: "Puglia", capital: "Bari", desc: "イタリアの踵。太陽を浴びた濃厚なプリミティーヴォとネグロアマーロ。", context: "【地理】イタリアで最も平坦な州。強烈な日差しと海風。乾燥していますが、地下水脈が豊富です。【歴史】かつては北イタリアやフランスへのブレンド用「切断ワイン」の供給地でしたが、現在はボトル詰めしてブランド化が進み、濃厚でコストパフォーマンスの高いワインとして世界中で人気です。", grapes: ["Primitivo", "Negroamaro", "Nero di Troia", "Malvasia Nera", "Bombino Nero", "Verdeca"] },
+                    { name: "Basilicata", capital: "Potenza", desc: "山岳地帯の孤高のワイン。死火山ヴルトゥレの斜面で造るエレガントなアリアニコ。", context: "【地理】イオニア海とティレニア海に挟まれた山岳地帯。ヴルトゥレ山周辺の火山性土壌が、アリアニコにミネラルと酸を与えます。【歴史】古代ギリシャ植民地「マグナ・グラエキア」の影響が色濃く残る地。マテーラの洞窟住居と共に、観光とワインの連携が進んでいます。", grapes: ["Aglianico", "Malvasia", "Moscato", "Primitivo", "Sangiovese", "Montepulciano"] },
+                    { name: "Calabria", capital: "Catanzaro", desc: "イタリアのつま先。かつてのエノトリア（ワインの大地）。ガリオッポの力強さ。", context: "【地理】海と山が接近する険しい地形。日差しは強いですが、海風と山からの冷気が葡萄を守ります。【歴史】古代ギリシャ人が最初に葡萄を植え、「エノトリア」と呼んだ場所。古代オリンピックの勝者に贈られたクリミッサ・ワインは、現在のチロ・ワインの祖先と言われています。", grapes: ["Gaglioppo", "Greco", "Magliocco", "Mantonico", "Nerello Mascalese", "Sangiovese"] }
+                ]
+            },
+            {
+                id: "region-islands", title: "Le Isole", sub: "Mediterranean Breeze",
+                list: [
+                    { name: "Sicilia", capital: "Palermo", desc: "地中海の交差点。エトナの冷涼なエレガンスと、西部の力強い白。", context: "【地理】アフリカに近い酷暑のエリアから、標高1000mを超えるエトナ火山の冷涼な高地まで、極めて多様なミクロクリマを持ちます。【歴史】フェニキア、ギリシャ、アラブ、ノルマンなど多様な文化が混ざり合う地。酒精強化ワイン「マルサラ」で一世を風靡した後、現在はスティルワインの品質向上が著しいです。", grapes: ["Nero d'Avola", "Nerello Mascalese", "Carricante", "Catarratto", "Grillo", "Zibibbo"] },
+                    { name: "Sardegna", capital: "Cagliari", desc: "独自の生態系を持つ島。スペイン文化の影響を受けたカンノナウとヴェルメンティーノ。", context: "【地理】花崗岩土壌が多く、強烈な海風（マエストラーレ）が吹くため、病害が少なくビオロジック栽培に適しています。【歴史】アラゴン王国（スペイン）の支配が長く続いたため、カンノナウ（グルナッシュ）やカリニャーノなど、スペイン系品種が主要品種として根付いています。", grapes: ["Cannonau", "Vermentino", "Carignano", "Bovale", "Nuragus", "Monica"] }
+                ]
+            }
+        ];
+
+        // 3. ARCHIVES (DOCG & DOC - Fully Loaded with Episodes)
+        const docgData = {
+            "Piemonte": [
+                { name: "Barolo", desc: "「ワインの王、王のワイン」。ネッビオーロ種100%で造られる、イタリアを代表する長期熟成型赤ワインです。最低38ヶ月（リゼルヴァは62ヶ月）の熟成義務があり、そのうち18ヶ月は木樽熟成が必要です。若いうちはタンニンと酸が強靭ですが、熟成を経るとガーネット色に変わり、乾燥したバラ、タール、甘草、トリュフなどの複雑深遠なブーケを放ちます。", ep: "19世紀半ばまでバローロは甘口ワインでした。カヴール伯爵がフランスの醸造家ウダールを招聘し、完全発酵させた辛口スタイルへと改革を行ったことで、現在の名声が築かれました。" },
+                { name: "Barbaresco", desc: "バローロの「弟分」または「女王」。同じくネッビオーロ100%ですが、土壌が砂質を含みやや軽いため、よりエレガントで早くから楽しめるとされます。最低熟成期間は26ヶ月（リゼルヴァは50ヶ月）です。繊細なスミレの香りとしなやかなタンニンが魅力です。", ep: "19世紀末、醸造学校の校長であったドミツィオ・カヴァッツァがバルバレスコ城を購入し、このワインの独自性と名声を確立しました。" },
+                { name: "Gavi", desc: "コルテーゼ種100%で造られる、ピエモンテ州を代表する辛口白ワインです。青リンゴや白い花、柑橘類のアロマを持ち、フレッシュでミネラル感に富んでいます。特に「Gavi del Comune di Gavi」は中心地で造られる上級品です。", ep: "かつてジェノヴァ共和国の貴族たちが避暑地として訪れ、シーフードに合わせるために愛飲した歴史があります。" },
+                { name: "Moscato d'Asti", desc: "モスカート・ビアンコ種から造られる、アルコール度数が低く（5%前後）、甘口で微発泡の白ワインです。マスカット、桃、セージの華やかな香りが特徴で、非常にフルーティーで飲みやすいデザートワインです。", ep: "イタリアではクリスマスにパネトーネ（伝統的な菓子パン）と共に楽しまれる、祝祭の定番ワインです。" },
+                { name: "Roero", desc: "タナロ川を挟んでバローロの対岸に位置する産地。ネッビオーロ主体の赤ワインは、砂質土壌由来の華やかな香りと柔らかなタンニンが特徴です。また、アルネイス種を使った白ワイン（Roero Arneis）もDOCGとして認められています。", ep: "かつては「王と女王」の影に隠れていましたが、近年そのエレガントなスタイルが再評価され、ピエモンテ第3の赤として地位を確立しました。" },
+                { name: "Gattinara", desc: "ピエモンテ北部で造られる、ネッビオーロ（現地名スパンナ）主体の赤ワインです。火山性土壌由来の強いミネラル感と、長期熟成能力を持ちます。独特の細長いボトルを使用することが伝統です。", ep: "バローロよりも歴史が古く、かつてはフランス王家にも献上されていた名酒です。" }
+            ],
+            "Lombardia & Emilia-Romagna": [
+                { name: "Franciacorta", desc: "イタリア最高峰のスパークリングワイン。シャンパーニュと同じ「瓶内二次発酵（メトド・クラシコ）」で造られます。シャルドネ、ピノ・ネロ、ピノ・ビアンコを使用し、最低18ヶ月の瓶内熟成が義務付けられています。きめ細かい泡とブリオッシュの香りが特徴です。", ep: "1961年にフランコ・ジィズィが最初のボトルをリリースして以来、わずか数十年で世界レベルの品質へと駆け上がった「イタリアの奇跡」です。" },
+                { name: "Oltrepò Pavese Metodo Classico", desc: "ロンバルディア州南部、ポー川流域で造られる瓶内二次発酵スパークリング。ピノ・ネロ（ピノ・ノワール）の使用比率が高いのが特徴で、コクと骨格のある味わいになります。", ep: "オルトレポ・パヴェーゼはイタリア最大のピノ・ネロ栽培面積を誇り、古くからミラノの食卓を支えてきました。" },
+                { name: "Romagna Albana", desc: "エミリア・ロマーニャ州の白ワインで、イタリアで初めて白ワインとしてDOCGに認定されました。アルバーナ種を使用し、辛口から甘口（パッシート）まで多様なスタイルがありますが、特に黄金色の甘口は評価が高いです。", ep: "「もしアルバーナを飲むなら、黄金の器でなければならない」という伝説的な言葉が残されています。" }
+            ],
+            "Veneto": [
+                { name: "Amarone della Valpolicella", desc: "ヴェネト州の偉大な赤ワイン。収穫したコルヴィーナ種などを数ヶ月陰干し（アパッシメント）して糖度を高め、それを完全に発酵させて辛口に仕上げます。アルコール度数が高く（15%以上）、ビターチョコレート、ドライフルーツ、スパイスの濃厚な風味が特徴です。", ep: "元々は甘口の「レチョート」を造るつもりが、発酵を止め忘れて辛口になってしまった「失敗」から偶然生まれたと言われています。" },
+                { name: "Conegliano Valdobbiadene Prosecco", desc: "世界中で大人気のスパークリングワイン「プロセッコ」の最上級地区です。急斜面の丘陵地帯で栽培されたグレラ種を使用し、シャルマ方式（タンク内二次発酵）で造られます。リンゴや白い花のフレッシュなアロマが魅力です。", ep: "特に「Rive（リヴェ）」と呼ばれる急斜面の区画は、機械が入れず全て手作業で収穫される、プロセッコのグラン・クリュです。" },
+                { name: "Soave Superiore", desc: "イタリアを代表する白ワイン、ソアーヴェの上級版です。ガルガーネガ種主体。特定の丘陵地帯（クラシコ地区など）で造られ、通常より高いアルコール度数と熟成期間が求められます。熟した果実やアーモンドの風味が特徴です。", ep: "中世の詩人ダンテが「Soave（心地よい）」と名付けたという俗説があるほど、古くから愛されてきたワインです。" }
+            ],
+            "Toscana": [
+                { name: "Chianti Classico", desc: "トスカーナの中心部、歴史的な特定地区で造られるキャンティです。サンジョヴェーゼ種を80%以上使用することが義務付けられています。スミレやチェリーの香りと、美しい酸味が特徴。ボトルの首にある「ガッロ・ネロ（黒い雄鶏）」のマークが目印です。", ep: "黒い雄鶏のマークは、中世のフィレンツェとシエナの領土争いを、早起きした雄鶏が解決したという伝説に由来しています。" },
+                { name: "Brunello di Montalcino", desc: "トスカーナの至宝。サンジョヴェーゼ・グロッソ（ブルネッロ）種を100%使用し、最低4年（うち木樽2年）という長い熟成を経てリリースされます。力強さと優雅さを兼ね備え、数十年の熟成に耐えるポテンシャルを持ちます。", ep: "19世紀後半、ビオンディ・サンティ家が独自のクローンを選別し、この偉大なワインの基礎を築きました。" },
+                { name: "Vino Nobile di Montepulciano", desc: "「モンテプルチアーノの高貴なワイン」。プルニョーロ・ジェンティーレ（サンジョヴェーゼ）主体で造られます。ブルネッロよりも柔らかく、キャンティよりも骨格がある、バランスの取れた赤ワインです。", ep: "17世紀の詩人フランチェスコ・レディに「あらゆるワインの王」と謳われた歴史を持ちます。" },
+                { name: "Vernaccia di San Gimignano", desc: "塔の街サン・ジミニャーノ周辺で造られる歴史ある白ワインです。ヴェルナッチャ種を使用し、柑橘類や白い花のアロマと、後味に感じるアーモンドのようなほろ苦さが特徴です。", ep: "ダンテの『神曲』にも登場する、イタリアで最も古い歴史を持つ白ワインの一つです。" },
+                { name: "Morellino di Scansano", desc: "トスカーナ沿岸部、マレンマ地区で造られる赤ワイン。サンジョヴェーゼ（現地名モレッリーノ）主体です。内陸のキャンティに比べて果実味が豊かで、柔らかくモダンな味わいが特徴です。", ep: "「モレッリーノ」という名は、この地方の馬の毛色（モレッロ）に由来するとも言われています。" }
+            ],
+            "Umbria / Marche / Lazio": [
+                { name: "Sagrantino di Montefalco", desc: "ウンブリア州モンテファルコ村周辺で造られる赤ワイン。サグランティーノ種100%。世界で最もタンニンの強い品種の一つとされ、濃厚な色調とスパイシーな香り、圧倒的な構造を持ちます。長期間の瓶熟成が必要です。", ep: "かつては宗教儀式用の甘口ワイン（パッシート）として造られていました。現在のような辛口が主流になったのは比較的最近のことです。" },
+                { name: "Castelli di Jesi Verdicchio Riserva", desc: "マルケ州を代表する白ワイン、ヴェルディッキオの上級品です。最低18ヶ月の熟成が必要です。完熟した果実、ハーブ、ミネラルの要素が調和し、白ワインながら長期熟成能力が高いことで知られています。", ep: "魚の形をしたアンフォラ・ボトルで有名になりましたが、現在は品質重視の生産者による本格的なスタイルが評価されています。" },
+                { name: "Cannellino di Frascati", desc: "ローマ近郊で造られるフラスカーティの甘口（遅摘み）バージョンです。マルヴァジア種やトレッビアーノ種を使用し、貴腐菌がついた葡萄が含まれることもあります。黄金色で、蜂蜜やドライフルーツの香りがあります。", ep: "「永遠の都」ローマで古くから愛され、かつては法王の食卓にも上がった伝統的なワインです。" }
+            ],
+            "Campania / Basilicata": [
+                { name: "Taurasi", desc: "カンパニア州のアリアニコ種から造られる、「南のバローロ」と称される偉大な赤ワインです。最低3年の熟成義務があります。火山性土壌由来のミネラル、高い酸、豊富なタンニンを持ち、長期熟成によって真価を発揮します。", ep: "フィロキセラ（害虫）の被害を免れた、樹齢100年を超える自根の古木が今なお残る、貴重な産地でもあります。" },
+                { name: "Greco di Tufo", desc: "カンパニア州のグレコ種から造られる高級白ワインです。「Tufo（凝灰岩）」という名の通り、火山性の土壌で栽培されます。レモンや洋梨の香りに加え、火打ち石や硫黄のような独特のミネラル感が特徴です。", ep: "イタリアの白ワインの中で最も熟成能力が高いものの一つとされています。" },
+                { name: "Fiano di Avellino", desc: "フィアーノ種から造られるカンパニア州の白ワイン。ヘーゼルナッツ、蜂蜜、白い花の香りが特徴的です。酸味がしっかりとしており、ボディがありながらもエレガントな味わいです。", ep: "中世の神聖ローマ皇帝フリードリヒ2世が、このワインを大量に注文したという記録が残っています。" },
+                { name: "Aglianico del Vulture Superiore", desc: "バジリカータ州にある死火山、ヴルトゥレ山の斜面で造られるアリアニコの赤ワインです。標高が高く冷涼な気候のため、南イタリアながら引き締まった酸とエレガンスを持つワインになります。", ep: "古代ローマの詩人ホラティウスの故郷でもあり、古くからワイン造りが行われてきた歴史的な土地です。" }
+            ],
+            "Sicilia / Sardegna": [
+                { name: "Cerasuolo di Vittoria", desc: "シチリア島南東部で造られる赤ワインで、シチリア唯一のDOCGです（2025年時点）。ネロ・ダーヴォラ（コク）とフラッパート（香り）をブレンドし、チェリー（Cerasuolo）のような色調と、フレッシュでエレガントな味わいを持ちます。", ep: "重厚なシチリアワインのイメージとは異なり、フィネスと飲み心地の良さを追求したスタイルが特徴です。" },
+                { name: "Vermentino di Gallura", desc: "サルデーニャ島北部のガッルーラ地区で造られる白ワインです。花崗岩土壌と強い海風の影響を受け、アルコール度数が高く、ボディがありながらも、塩気を感じるミネラルとハーブの香りが特徴です。", ep: "コルク産業が盛んな地域でもあり、地元のコルク林を吹き抜ける風が葡萄を守っています。" }
+            ]
+        };
+
+        const docData = {
+            "Piemonte": [
+                { name: "Langhe Nebbiolo", desc: "バローロやバルバレスコのエリア内で、規定より若い樹の葡萄や、早くリリースするために造られるワイン。手頃な価格でネッビオーロの品種個性を楽しめます。「プティ・バローロ」とも呼ばれます。", ep: "偉大な生産者も、普段飲み用として高品質なランゲ・ネッビオーロを造っています。" },
+                { name: "Barbera d'Alba", desc: "ピエモンテ州で最も親しまれている赤ワイン。バルベーラ種特有の豊かな酸と、ジューシーな果実味が特徴です。樽熟成させたものはコクがあり、肉料理と抜群の相性を見せます。", ep: "かつては「酸っぱいワイン」の代名詞でしたが、現在は収量制限と醸造技術の向上により、高級ワインへと進化しました。" }
+            ],
+            "Veneto": [
+                { name: "Valpolicella Ripasso", desc: "発酵が終わったヴァルポリチェッラに、アマローネの搾りかすを加えて再発酵（リパッソ）させる伝統製法。アマローネの風味とコクを少し加えた、コストパフォーマンスの高い赤ワインです。", ep: "「ベビー・アマローネ」の愛称で親しまれ、世界中で人気を博しています。" },
+                { name: "Prosecco DOC", desc: "ヴェネト州とフリウリ州に跨る広域エリアで造られるスパークリングワイン。シャルマ方式によるフレッシュでフルーティーな味わいが特徴で、世界で最も売れている泡です。", ep: "ヴェネツィア発祥のカクテル「スプリッツ」のベースとしても欠かせない存在です。" }
+            ],
+            "Toscana": [
+                { name: "Bolgheri", desc: "トスカーナ沿岸部。カベルネ・ソーヴィニヨンやメルローなどのボルドー品種から造られる「スーパータスカン」の聖地です。サッシカイアやオルネッライアなどが有名で、力強く洗練された味わいです。", ep: "かつては湿地帯でしたが、1940年代にマリオ・インチーザ侯爵がカベルネの適性を発見し、イタリアワインの歴史を変えました。" },
+                { name: "Rosso di Montalcino", desc: "ブルネッロ・ディ・モンタルチーノと同じエリア、同じ品種（サンジョヴェーゼ・グロッソ）で造られますが、熟成期間が短く（1年）、よりフレッシュで果実味豊かなスタイルです。", ep: "重厚なブルネッロが飲み頃になるのを待つ間、日常的に楽しむために造られたワインです。" }
+            ],
+            "Alto Adige / Friuli": [
+                { name: "Alto Adige", desc: "イタリア最北端の産地。冷涼な気候を生かし、ソーヴィニヨン・ブラン、ゲヴュルツトラミネール、ピノ・ビアンコなどの国際品種から、世界最高峰の白ワインが造られます。品種名を表示するのが一般的です。", ep: "協同組合が非常に高品質なワインを造ることで知られ、地域全体のレベルが極めて高いです。" },
+                { name: "Collio", desc: "フリウリ州の東部丘陵地帯。スロベニア国境に接し、ミネラル豊富な土壌「ポンカ」から、凝縮感のある白ワインが生まれます。近年は果皮浸漬を行ったオレンジワインも有名です。", ep: "第一次大戦の激戦地でもあり、歴史的な背景と複雑な文化がワインにも反映されています。" }
+            ],
+            "South & Islands": [
+                { name: "Etna Rosso", desc: "シチリア島エトナ火山の斜面で造られる赤ワイン。ネレッロ・マスカレーゼ種主体。標高が高く冷涼なため、ブルゴーニュのピノ・ノワールに似た、淡い色調とエレガントな酸、ミネラルを持ちます。", ep: "現在イタリアで最も注目されている産地の一つ。「地中海のブルゴーニュ」と称賛されています。" },
+                { name: "Primitivo di Manduria", desc: "プーリア州のプリミティーヴォ種の代表的産地。非常に濃厚で、ジャムのような甘やかな果実味と高いアルコール度数が特徴です。酸味は穏やかで、口当たりは滑らかです。", ep: "ジンファンデルと同一品種であることがDNA鑑定で証明されましたが、テロワールの違いにより独自の個性を放っています。" },
+                { name: "Salice Salentino", desc: "プーリア州サレント半島の伝統的な赤ワイン。ネグロアマーロ種主体。ドライフルーツやタバコ、スパイスの香りがあり、力強く野性味あふれる味わいです。", ep: "古くからこの地で愛されてきた、南イタリアの情熱を象徴するワインです。" },
+                { name: "Cirò", desc: "カラブリア州を代表する赤ワイン。ガリオッポ種から造られます。淡い色調ながら強いタンニンとアルコールを持ち、熟成により複雑なスパイスの香りが現れます。", ep: "古代オリンピックの勝者に贈られたワイン「クリミッサ」の末裔と言われる、歴史あるワインです。" }
+            ]
+        };
+
+        // 4. SPECIAL METHODS DATA
+        const methodsData = [
+            { name: "Appassimento", desc: "アパッシメント", detail: "収穫した葡萄を数ヶ月間、風通しの良い部屋で陰干しして水分を30-40%飛ばす製法。糖度とエキス分が凝縮され、アマローネのような濃厚なワインになります。", icon: "fas fa-leaf" },
+            { name: "Ripasso", desc: "リパッソ", detail: "発酵が終わったヴァルポリチェッラ（赤ワイン）に、アマローネの搾りかすを加えて再発酵させる製法。搾りかすに残った糖分と酵母が働き、ワインにコクとアルコール、複雑味を与えます。", icon: "fas fa-sync" },
+            { name: "Metodo Classico", desc: "瓶内二次発酵", detail: "シャンパーニュと同じ伝統的製法。スティルワインを瓶詰めし、糖と酵母を加えて瓶内で二度目の発酵を行います。きめ細かい泡と、酵母由来のブリオッシュのような香りが生まれます。", icon: "fas fa-wine-bottle" },
+            { name: "Vin Santo", desc: "ヴィン・サント", detail: "トスカーナの「聖なるワイン」。陰干しした白葡萄を「カラテッロ」と呼ばれる小樽に入れ、屋根裏部屋で数年間、酸化熟成させます。琥珀色でナッツや蜂蜜の風味を持つ甘口ワインです。", icon: "fas fa-church" },
+            { name: "Recioto", desc: "レチョート", detail: "ヴァルポリチェッラやソアーヴェで造られる甘口ワイン。アパッシメントして糖度を高めた葡萄を使用し、発酵を途中で止めることで天然の糖分を残します。", icon: "fas fa-candy-cane" },
+            { name: "Orange Wine", desc: "オレンジワイン", detail: "白葡萄を赤ワインのように果皮や種ごと発酵（マセラシオン）させたもの。果皮由来の色素やタンニンが抽出され、琥珀色（オレンジ色）になります。フリウリ地方が復興の中心地です。", icon: "fas fa-glass-whiskey" }
+        ];
+
+        /* ---------------------------------------------------------
+           LOGIC & RENDERING
+           --------------------------------------------------------- */
+        
+        // Robust Escape function to handle both single and double quotes
+        const escapeStr = (s) => s ? s.replace(/'/g, "\\'").replace(/"/g, "&quot;") : "";
+
+        // Render Regions
+        function renderRegions() {
+            const container = document.getElementById('content-container');
+            let html = '';
+            
+            regionsData.forEach(area => {
+                let cards = '';
+                area.list.forEach(r => {
+                    // Grape Badges
+                    let tags = r.grapes.map(g => {
+                        // Check if grape exists in glossary
+                        const grapeData = glossary[g] || { desc: "イタリアの重要品種。", wines: "" };
+                        const gDesc = grapeData.desc;
+                        const gUsage = grapeData.wines || ""; 
+                        
+                        const isRed = ["Nebbiolo","Barbera","Dolcetto","Sangiovese","Aglianico","Primitivo","Negroamaro","Nero d'Avola","Nerello Mascalese","Cannonau","Sagrantino","Montepulciano","Corvina","Pinot Nero","Cabernet Sauvignon","Lambrusco","Lagrein","Cesanese","Merlot","Syrah","Rondinella","Molinara","Bovale","Monica","Carignano","Piedirosso","Nero di Troia","Malvasia Nera","Bombino Nero","Croatina","Refosco","Canaiolo","Lacrima","Schiava","Chiavennasca","Gaglioppo","Petit Rouge","Rossese","Magliocco","Tintilia"].includes(g);
+                        const bgClass = isRed ? 'gb-red' : 'gb-white';
+                        
+                        // Pass usage data to openModal
+                        return `<span class="grape-badge ${bgClass}" onclick="event.stopPropagation(); openModal('Grape', '${escapeStr(g)}', '${escapeStr(gDesc)}', '', '', '${escapeStr(gUsage)}')">${g}</span>`;
+                    }).join('');
+
+                    cards += `
+                        <div class="card" onclick="openModal('Region', '${escapeStr(r.name)}', '${escapeStr(r.desc)}', '', '${escapeStr(r.context)}')">
+                            <h3>${r.name} <span class="capital">${r.capital}</span></h3>
+                            <p>${r.desc}</p>
+                            <div style="margin-top:0.5rem;">${tags}</div>
+                            <div style="margin-top:1rem; text-align:right;"><a class="btn-back" style="font-size:0.7rem; padding:0.3rem 1rem; margin:0;" onclick="scrollToId('map-section'); event.stopPropagation();">Map</a></div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <section id="${area.id}" class="section-block">
+                        <div class="container">
+                            <div class="section-title-wrap">
+                                <span class="section-number">${area.id.includes('north') ? 'I' : area.id.includes('center') ? 'II' : area.id.includes('south') ? 'III' : 'IV'}</span>
+                                <h2>${area.title}</h2>
+                                <p>${area.sub}</p>
+                            </div>
+                            <div class="cards-grid">${cards}</div>
+                        </div>
+                    </section>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // Render Scrollable Archives
+        function renderArchive(dataObj, containerId, icon) {
+            const container = document.getElementById(containerId);
+            let html = '';
+            for (const [region, items] of Object.entries(dataObj)) {
+                let listHtml = items.map(d => `
+                    <div class="archive-item" onclick="openModal('${icon === 'certificate' ? 'D.O.C.G.' : 'D.O.C.'}', '${escapeStr(d.name)}', '${escapeStr(d.desc)}', '${escapeStr(d.ep)}')">
+                        <div>
+                            <strong>${d.name}</strong>
+                            <span class="archive-desc">${d.desc.substring(0, 50)}...</span>
+                        </div>
+                        <i class="fas fa-chevron-right" style="font-size:0.8rem; color:#ccc;"></i>
+                    </div>
+                `).join('');
+
+                html += `
+                    <div class="archive-group">
+                        <div class="archive-header">${region}</div>
+                        <div>${listHtml}</div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // Render Methods
+        function renderMethods() {
+            const container = document.getElementById('method-container');
+            let html = '';
+            methodsData.forEach(m => {
+                html += `
+                    <div class="method-card" onclick="openModal('Metodo', '${escapeStr(m.name)}', '${escapeStr(m.detail)}')">
+                        <div class="method-icon"><i class="${m.icon}"></i></div>
+                        <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">${m.name}</h3>
+                        <p style="font-size:0.9rem; color:#666;">${m.desc}</p>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // Law Descriptions with Audio
+        function showLawDesc(level) {
+            const data = lawData[level];
+            
+            // UI Update
+            document.getElementById('law-title').innerText = data.title;
+            // Insert full name for display
+            document.getElementById('law-full-name').innerText = data.full;
+            
+            document.getElementById('law-text').innerHTML = data.desc;
+            
+            // Audio Data Update
+            spData.it = data.full; // Read full Italian name
+            spData.ja = data.read; // Read explanation
+        }
+
+        // Quiz
+        const quizPool = [
+            { 
+                q: "ピエモンテ州で「王のワイン」と呼ばれる、ネッビオーロ100%のワインは？", 
+                a: ["Barolo", "Barbaresco", "Barbera", "Dolcetto"], 
+                c: 0,
+                exp: "正解は「Barolo」です。最低38ヶ月の熟成を経てリリースされる、力強く長命なワインです。Barbarescoは「女王」、BarberaやDolcettoは日常的に楽しまれる品種です。"
+            },
+            { 
+                q: "ヴェネト州で、葡萄を陰干しして造られる辛口赤ワインは？", 
+                a: ["Ripasso", "Amarone", "Recioto", "Soave"], 
+                c: 1,
+                exp: "正解は「Amarone」です。陰干し（アパッシメント）して糖度を高めた葡萄を完全に発酵させて造ります。Reciotoは発酵を止めた甘口、Ripassoはアマローネの搾りかすを使った製法です。"
+            },
+            { 
+                q: "トスカーナ州のキャンティ・クラシコのシンボルマークは？", 
+                a: ["金色の鷲", "赤い狼", "白い馬", "黒い雄鶏"], 
+                c: 3,
+                exp: "正解は「黒い雄鶏 (Gallo Nero)」です。中世のフィレンツェとシエナの領土争いの際、フィレンツェ軍の出発合図となった雄鶏の伝説に由来します。"
+            },
+            { 
+                q: "シチリア島のエトナ山麓で栽培される、ピノ・ノワールに似た品種は？", 
+                a: ["Nero d'Avola", "Nerello Mascalese", "Aglianico", "Sangiovese"], 
+                c: 1,
+                exp: "正解は「Nerello Mascalese」です。標高の高い火山性土壌で栽培され、淡い色調とエレガントな酸、ミネラルを持つことから「地中海のブルゴーニュ」とも呼ばれます。"
+            },
+            { 
+                q: "「聖なるワイン」と呼ばれ、陰干し白葡萄から造られるトスカーナの甘口は？", 
+                a: ["Recioto", "Passito di Pantelleria", "Vin Santo", "Marsala"], 
+                c: 2,
+                exp: "正解は「Vin Santo」です。復活祭（イースター）のミサで使われたことや、葡萄を陰干しする期間が聖週間に重なることなどが名前の由来と言われています。"
+            }
+        ];
+
+        let qIndex=0, score=0, currentQuiz=[];
+        
+        function startQuiz() {
+            currentQuiz = [...quizPool].sort(()=>0.5-Math.random()).slice(0,5);
+            qIndex=0; score=0;
+            document.getElementById('quiz-intro').style.display='none';
+            document.getElementById('quiz-box').style.display='block';
+            showQ();
+        }
+        
+        function showQ() {
+            if(qIndex>=currentQuiz.length) { showRes(); return; }
+            let q = currentQuiz[qIndex];
+            let html = `<h3 style="margin-bottom:1rem;color:white;">Q${qIndex+1}. ${q.q}</h3><div>${q.a.map((o,i)=>`<button class="quiz-option" onclick="checkA(${i},${q.c})">${o}</button>`).join('')}</div>`;
+            document.getElementById('quiz-box').innerHTML=html;
+        }
+        
+        function checkA(ch, cor) {
+            let btns = document.querySelectorAll('.quiz-option');
+            btns.forEach(b => b.disabled = true);
+            
+            const isCorrect = (ch === cor);
+            if (isCorrect) score++;
+            
+            // Highlight correct answer in the list
+            if (!isCorrect) {
+                btns[ch].style.background = "#e74c3c";
+                btns[ch].style.color = "white";
+            }
+            btns[cor].style.background = "#2ecc71";
+            btns[cor].style.color = "white";
+
+            // Prepare Modal Content
+            const resultTitle = isCorrect ? "Bravissimo! (正解)" : "Mamma Mia... (不正解)";
+            const resultIcon = isCorrect ? '<i class="fas fa-glass-cheers" style="color:#2ecc71;"></i>' : '<i class="fas fa-heart-broken" style="color:#e74c3c;"></i>';
+            const expText = currentQuiz[qIndex].exp;
+
+            document.getElementById('q-result-title').innerText = resultTitle;
+            document.getElementById('q-result-icon').innerHTML = resultIcon;
+            document.getElementById('q-result-exp').innerText = expText;
+
+            // Open Modal
+            document.getElementById('quiz-feedback-modal').classList.add('active');
+        }
+        
+        function closeQuizModal() {
+            document.getElementById('quiz-feedback-modal').classList.remove('active');
+            nextQ();
+        }
+
+        function nextQ() { qIndex++; showQ(); }
+        
+        function showRes() {
+            let msg = score===5?"Perfetto! あなたは真のイタリアワイン通です。":"Grazie! 良い学びの旅でしたね。";
+            document.getElementById('quiz-box').innerHTML=`<div class="text-center"><h3 style="color:white;">Result</h3><div style="font-size:3rem;color:var(--tuscany-yellow);">${score}/5</div><p style="color:white;">${msg}</p><button class="btn-quiz-start" onclick="startQuiz()">Retry</button></div>`;
+        }
+
+        // Modal & Audio
+        let spData = {it:'',ja:''};
+        function openModal(sub, title, desc, ep='', context='', usage='') {
+            document.getElementById('m-title').innerText=title;
+            document.getElementById('m-sub').innerText=sub;
+            document.getElementById('m-body').innerText=desc;
+            
+            const ctxDiv = document.getElementById('m-context');
+            if(context) { ctxDiv.innerText=context; ctxDiv.parentNode.style.display='block'; } else { ctxDiv.parentNode.style.display='none'; }
+            
+            const epDiv = document.getElementById('m-episode');
+            if(ep) { epDiv.innerText=ep; epDiv.parentNode.style.display='block'; } else { epDiv.parentNode.style.display='none'; }
+
+            const usDiv = document.getElementById('m-usage');
+            if(usage) { usDiv.innerText=usage; usDiv.parentNode.style.display='block'; } else { usDiv.parentNode.style.display='none'; }
+            
+            spData.it = title; spData.ja = desc;
+            document.getElementById('info-modal').classList.add('active');
+        }
+        function closeModal() { document.getElementById('info-modal').classList.remove('active'); window.speechSynthesis.cancel(); }
+        function speak(l) { 
+            window.speechSynthesis.cancel(); 
+            // Fallback for Law section if empty
+            if(!spData.it && !spData.ja) return;
+            
+            const text = l==='it' ? spData.it : spData.ja;
+            const u = new SpeechSynthesisUtterance(text); 
+            u.lang = l==='it'?'it-IT':'ja-JP'; 
+            window.speechSynthesis.speak(u); 
+        }
+        function scrollToId(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRegions();
+            renderArchive(docgData, 'docg-scroll-container', 'certificate');
+            renderArchive(docData, 'doc-scroll-container', 'wine-bottle');
+            renderMethods();
+            
+            // Init Law Audio Data (Default to DOCG)
+            showLawDesc('docg');
+        });
+        window.onclick = function(e) { if(e.target.classList.contains('modal-overlay')) {
+            if(e.target.id === 'quiz-feedback-modal') {
+                // Do not close quiz modal on outside click to force reading explanation
+            } else {
+                closeModal(); 
+            }
+        }} 
+    </script>
+</body>
+</html>
